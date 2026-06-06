@@ -1,35 +1,75 @@
-site_name: Lumner的haven
+site_name: ljn小屋
 theme:
- name: material
- icon:
- logo: material/github    
- language: zh                
- palette:                    
- #网站logo更改
-#语言更改
-#明暗模式和颜色更改
- - media: "(prefers-color-scheme: light)"  #明
- scheme: default
- primary: blue                          
-词）
- #导航栏颜色
- toggle:
- icon: material/brightness-7
- name: Switch to dark mode             #改提示词处（光标放在按钮上显示的提示
- - media: "(prefers-color-scheme: dark)"  
- scheme: slate
- primary: grey                          
- toggle:
- icon: material/brightness-4
- name: Switch to light mode      
- #暗
- #导航栏颜色
-      # 改提示词处（光标放在按钮上显示的提示词）
- features:
- - navigation.tabs        
- - navigation.top          
- - search.highlight        
- #顶部分类标签
-#返回顶部按钮
-#搜索结果高亮
-copyright: Copyright © 2026~2026 Lumner All Rights Reserved  #版权声明
+  name: material
+  icon:
+    logo: material/github
+  language: zh
+  palette:
+
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: grey
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+  features:
+    - navigation.tabs
+    - navigation.top
+    - search.highlight
+
+copyright: Copyright © 2026~2026 linzhijyen All Rights Reserved
+nav:
+  - 首页: index.md
+  - 文章:
+      - 文章1: A/A1.md
+      - 文章2: A/A2.md
+# Markdown 扩展 (核心部分，对应你的 .md 语法需求)
+markdown_extensions:
+  # 目录支持
+  - toc:
+      permalink: true # 生成锚点链接
+  # 数学公式
+  - pymdownx.arithmatex:
+      generic: true
+  # “代码”部分 
+  - pymdownx.highlight:
+      anchor_linenums: true # 代码行号
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite # 行内代码高亮
+  - pymdownx.superfences  # 支持复杂的代码块嵌套
+  - pymdownx.snippets     # 支持代码片段导入
+  # 列表
+  - pymdownx.tasklist:
+      custom_checkbox: true # 漂亮的复选框样式
+  # 字体设置
+  - pymdownx.betterem:    # 优化粗体和斜体
+      smart_enable: all
+  - pymdownx.caret:       # 支持上标 ^^text^^ 和下划线
+  - pymdownx.mark:        # 支持高亮 ==text==
+  - pymdownx.tilde:       # 支持删除线 ~~text~~
+  # 脚注
+  - footnotes
+  # 图片允许调整大小
+  - attr_list # 允许使用 {: width="300" } 语法调整图片
+  # 额外
+  - admonition # 漂亮的提示框 (!!! note)
+  - pymdownx.details # 折叠详情
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+#额外的 JavaScript (用于数学公式渲染)
+extra_javascript:
+  - javascripts/mathjax.js # 必须是你自己创建的那个本地文件
+#  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+extra_css:
+  - stylesheets/extra.css  # 新增：用于给表格加横线
