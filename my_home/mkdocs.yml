@@ -1,2 +1,35 @@
-site_name: My Docs 1
-theme: 
+site_name: Lumner的haven
+theme:
+ name: material
+ icon:
+ logo: material/github    
+ language: zh                
+ palette:                    
+ #网站logo更改
+#语言更改
+#明暗模式和颜色更改
+ - media: "(prefers-color-scheme: light)"  #明
+ scheme: default
+ primary: blue                          
+词）
+ #导航栏颜色
+ toggle:
+ icon: material/brightness-7
+ name: Switch to dark mode             #改提示词处（光标放在按钮上显示的提示
+ - media: "(prefers-color-scheme: dark)"  
+ scheme: slate
+ primary: grey                          
+ toggle:
+ icon: material/brightness-4
+ name: Switch to light mode      
+ #暗
+ #导航栏颜色
+      # 改提示词处（光标放在按钮上显示的提示词）
+ features:
+ - navigation.tabs        
+ - navigation.top          
+ - search.highlight        
+ #顶部分类标签
+#返回顶部按钮
+#搜索结果高亮
+copyright: Copyright © 2026~2026 Lumner All Rights Reserved  #版权声明
