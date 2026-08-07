@@ -1,0 +1,10 @@
+# MkDocs 构建产物（自动生成，不用上传）
+site/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db
