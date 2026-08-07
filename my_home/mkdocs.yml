@@ -1,6 +1,7 @@
 site_name: ljn小屋
 theme:
   name: material
+  custom_dir: docs/overrides
   icon:
     logo: material/github
   language: zh
@@ -8,14 +9,16 @@ theme:
 
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: blue
+      primary: green
+      accent: deep orange
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
 
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: grey
+      primary: teal
+      accent: lime
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -28,9 +31,29 @@ theme:
 copyright: Copyright © 2026~2026 linzhijyen All Rights Reserved
 nav:
   - 首页: index.md
-  - 文章:
-      - 文章1: A/A1.md
-      - 文章2: A/A2.md
+  - 这是？: about-site.md
+  - 课程分享:
+      - 📋 课程目录: courses/index.md
+      - 大一上:
+          - 军训: courses/semester1/military-training.md
+          - 微积分（甲）I: courses/semester1/calculus1.md
+          - 线性代数（甲）: courses/semester1/linear-algebra.md
+          - 大英III: courses/semester1/english3.md
+          - C语言程序设计基础及实验: courses/semester1/c-language.md
+          - 游泳（初级）: courses/semester1/swimming.md
+          - 职业生涯与发展规划: courses/semester1/career-planning.md
+          - 大学写作-自然: courses/semester1/writing-nature.md
+          - 打开艺术之门-萨克斯: courses/semester1/saxophone.md
+      - 大一下:
+          - 微积分（甲）II: courses/semester2/calculus2.md
+          - 大学物理（甲）: courses/semester2/physics.md
+          - 工程图学: courses/semester2/engineering-drawing.md
+          - 常微分方程: courses/semester2/ode.md
+          - 军事理论: courses/semester2/military-theory.md
+          - 马克思主义基本原理: courses/semester2/marxism.md
+          - 工程训练: courses/semester2/engineering-training.md
+          - 农业现代化与乡村振兴: courses/semester2/agriculture.md
+  - 关于: about.md
 # Markdown 扩展 (核心部分，对应你的 .md 语法需求)
 markdown_extensions:
   # 目录支持
@@ -69,7 +92,13 @@ markdown_extensions:
 #额外的 JavaScript (用于数学公式渲染)
 extra_javascript:
   - javascripts/mathjax.js # 必须是你自己创建的那个本地文件
+  - javascripts/minecraft-effects.js
 #  - https://polyfill.io/v3/polyfill.min.js?features=es6
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 extra_css:
   - stylesheets/extra.css  # 新增：用于给表格加横线
+# mkdocs gh-deploy
+# git status
+# git add .
+# git commit -m "update"
+# git push origin main

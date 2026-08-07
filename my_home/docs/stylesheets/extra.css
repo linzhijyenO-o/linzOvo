@@ -14,3 +14,346 @@ padding: 9px;
 .md-typeset .arithmatex, .MathJax {
 color: var(--md-default-fg-color) !important;
 }
+
+/* ===== 欢迎首页（Hero）样式 ===== */
+
+/* 首页全屏：清除页面所有默认边距 */
+body:has(.hero) {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Hero 主容器：100% 全屏，独立封面 */
+.hero {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  /* 好看的渐变背景（换成你自己的照片见下方说明） */
+  background: url('/images/1.jpg') center/cover no-repeat;
+  overflow: hidden;
+}
+
+/* 半透明遮罩，让文字更清晰 */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+/* 文字内容层 */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+/* 网站名 */
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.1em;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 欢迎语 */
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 2.5rem 0;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+/* 按钮容器 */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* 每个按钮的样式 */
+.hero-btn {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 鼠标悬停时的效果 */
+.hero-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* 当前页面的按钮高亮 */
+.hero-btn-active {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: #ffffff;
+}
+
+/* 淡入动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 手机端适配 */
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  .hero-btn {
+    padding: 0.6rem 1.4rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* ============================================================
+   Minecraft 主题风格（内容页）
+   ============================================================ */
+
+/* ---------- 雪花飘落动画 ---------- */
+@keyframes snowflakeFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(var(--start-rot, 0deg));
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(70px) translateX(var(--drift, 20px)) rotate(calc(var(--start-rot, 0deg) + 180deg));
+    opacity: 0;
+  }
+}
+
+/* ---------- 苦力怕覆盖层 ---------- */
+#creeper-overlay {
+  animation: overlayFadeIn 0.15s ease-out;
+}
+
+@keyframes overlayFadeIn {
+  from { background: rgba(0,0,0,0); }
+  to   { background: rgba(0,0,0,0.15); }
+}
+
+/* ---------- 草方块风格滚动条 ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #e0d5c0;
+  border-left: 2px solid #6b4226;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5b8731 0%, #3e6b1f 30%, #6b4226 30%, #6b4226 90%, #8b6914 90%);
+  border-radius: 2px;
+  border: 1px solid #3a5a1e;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6b9b3f 0%, #4e7b2d 30%, #7b5236 30%, #7b5236 90%, #9b7924 90%);
+}
+
+/* ---------- 标题美化：草方块顶边 ---------- */
+.md-typeset h1 {
+  border-bottom: 4px solid #5b8731;
+  padding-bottom: 0.3em;
+}
+.md-typeset h2 {
+  border-left: 6px solid #5b8731;
+  padding-left: 0.6em;
+}
+.md-typeset h3 {
+  border-left: 4px solid #7ec850;
+  padding-left: 0.5em;
+}
+
+/* ---------- 表格：像素风边框 ---------- */
+.md-typeset table:not([class]) {
+  border: 3px solid #5b8731 !important;
+  border-collapse: collapse;
+  box-shadow: 4px 4px 0 rgba(90,135,49,0.15);
+}
+.md-typeset table:not([class]) th {
+  background: linear-gradient(180deg, #5b8731 0%, #4a7028 100%) !important;
+  color: #ffffff !important;
+  font-weight: bold;
+  border: 2px solid #3a5a1e !important;
+}
+.md-typeset table:not([class]) td {
+  border: 2px solid #8b8b8b !important;
+  background: rgba(140,180,100,0.06);
+}
+
+/* ---------- 代码块：Minecraft 终端风格 ---------- */
+.md-typeset code {
+  color: #3a6e1a;
+  background: rgba(90,135,49,0.1);
+  border: 1px solid rgba(90,135,49,0.2);
+  border-radius: 3px;
+  padding: 0.1em 0.4em;
+}
+.md-typeset pre > code {
+  background: #1a1a1a;
+  color: #7ec850;
+  border: 3px solid #3a3a3a;
+  border-top: 12px solid #5b8731;
+  border-radius: 0;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+}
+
+/* ---------- 引用块：草方块纹理左边框 ---------- */
+.md-typeset blockquote {
+  border-left: 8px solid #5b8731;
+  background: rgba(140,180,100,0.06);
+  padding: 0.8em 1.2em;
+}
+
+/* ---------- 列表：绿色标点 ---------- */
+.md-typeset ul:not([class]) > li::marker {
+  color: #5b8731;
+}
+.md-typeset ol:not([class]) > li::marker {
+  color: #5b8731;
+  font-weight: bold;
+}
+/* 任务列表复选框的 Minecraft 绿色 */
+.md-typeset .task-list-indicator:checked {
+  background-color: #5b8731 !important;
+  border-color: #3a5a1e !important;
+}
+
+/* ---------- 链接颜色 ---------- */
+.md-typeset a {
+  color: #4a8a20;
+}
+.md-typeset a:hover {
+  color: #2d5a0f;
+}
+
+/* ---------- 提示框（admonition）Minecraft 化 ---------- */
+.md-typeset .admonition {
+  border-left: 6px solid #5b8731;
+  border-radius: 0;
+}
+.md-typeset .note {
+  background: rgba(90,135,49,0.08);
+  border-color: #5b8731 !important;
+}
+.md-typeset .note > .admonition-title {
+  background: #5b8731 !important;
+  color: #ffffff !important;
+}
+.md-typeset .warning {
+  border-color: #e67e22 !important;
+  background: rgba(230,126,34,0.08);
+}
+.md-typeset .warning > .admonition-title {
+  background: #e67e22 !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 导航栏文字风格 ---------- */
+.md-tabs__link {
+  font-weight: 500;
+}
+
+/* ---------- 底部版权区域 ---------- */
+.md-footer {
+  background: linear-gradient(180deg, #3a5a1e 0%, #2d4a16 100%);
+}
+
+/* ---------- 搜索框高亮 ---------- */
+.md-search-result__article mark,
+.md-typeset mark {
+  background: rgba(126,200,80,0.35);
+  color: inherit;
+}
+
+/* ---------- 字数统计 & 阅读时间 ---------- */
+.reading-info {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: -0.6rem;
+  margin-bottom: 1.2rem;
+  font-size: 0.82rem;
+  color: var(--md-default-fg-color--light);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.reading-info-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+.reading-info-item strong {
+  color: #5b8731;
+  font-weight: 600;
+}
+.reading-info-divider {
+  color: #ccc;
+  font-weight: 300;
+}
+
+/* ---------- 绩点点击揭示 ---------- */
+.grade-point {
+  display: inline-block;
+  cursor: pointer;
+  color: #e74c3c;
+  font-weight: 700;
+  -webkit-user-select: none;
+  user-select: none;
+  padding: 0.1em 0.5em;
+  border-radius: 4px;
+  background: rgba(231, 76, 60, 0.08);
+  transition: all 0.3s ease;
+}
+.grade-point:hover {
+  background: rgba(231, 76, 60, 0.18);
+  text-decoration: underline;
+}
+.grade-point.revealed {
+  color: #5b8731;
+  background: rgba(91, 135, 49, 0.1);
+}
+.grade-point.revealed:hover {
+  background: rgba(91, 135, 49, 0.18);
+}
