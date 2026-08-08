@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+<!-- OVERRIDE ACTIVE -->
+
+{% block header %}
+  {% if page and page.url and page.url != '.' %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block tabs %}
+  {% if page and page.url and page.url != '.' %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block site_nav %}
+  {% if page and page.url and page.url != '.' %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block footer %}
+  {% if page and page.url and page.url != '.' %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if page and page.url and page.url == '.' %}
+    {{ page.content }}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
