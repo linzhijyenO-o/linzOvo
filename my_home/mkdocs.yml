@@ -1,4 +1,5 @@
 site_name: ljn小屋
+site_url: https://linzhijyenO-o.github.io/linzOvo/
 theme:
   name: material
   custom_dir: docs/overrides
